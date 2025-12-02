@@ -1,0 +1,243 @@
+/* Custom CSS untuk Program Sedekah */
+:root {
+    --primary-color: #e67e22;
+    --primary-dark: #d35400;
+    --primary-light: #f5b041;
+}
+
+/* Warna utama orange */
+.btn-primary, .btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link {
+    background-color: var(--primary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+a {
+    color: var(--primary-color);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* Card khusus untuk level komisi */
+.card-level-1 {
+    border-top: 4px solid #ff9900;
+}
+
+.card-level-2 {
+    border-top: 4px solid #e68a00;
+}
+
+.card-level-3 {
+    border-top: 4px solid #cc7a00;
+}
+
+.card-level-4 {
+    border-top: 4px solid #b36b00;
+}
+
+/* Network Tree Styling */
+.network-tree {
+    position: relative;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.network-node {
+    position: relative;
+    display: inline-block;
+    margin: 10px;
+    text-align: center;
+}
+
+.network-node .node-content {
+    width: 120px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+}
+
+.network-node.level-1 .node-content {
+    background: #fff8e6;
+    border-color: #ffcc80;
+}
+
+.network-node.level-2 .node-content {
+    background: #fff3e0;
+    border-color: #ffab40;
+}
+
+.network-node.level-3 .node-content {
+    background: #ffecb3;
+    border-color: #ffc107;
+}
+
+.network-node.level-4 .node-content {
+    background: #ffe082;
+    border-color: #ffb300;
+}
+
+.network-connections {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Notification styling */
+#top-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* Custom sidebar for admin */
+.sidebar-dark-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background-color: var(--primary-dark) !important;
+}
+
+/* Custom buttons */
+.btn-orange {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-orange:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* Dashboard stats cards */
+.stat-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    margin-bottom: 20px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card .icon {
+    font-size: 2.5rem;
+    opacity: 0.2;
+}
+
+.stat-card h3 {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* Member list styling */
+.member-item {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.member-item:last-child {
+    border-bottom: none;
+}
+
+.member-level-badge {
+    font-size: 0.8rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+.level-1 {
+    background-color: #fff8e6;
+    color: #e67e22;
+}
+
+.level-2 {
+    background-color: #fff3e0;
+    color: #d35400;
+}
+
+.level-3 {
+    background-color: #ffecb3;
+    color: #b36b00;
+}
+
+.level-4 {
+    background-color: #ffe082;
+    color: #995c00;
+}
+
+/* Commission history table */
+.commission-table .level-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.commission-table .level-1 {
+    background-color: #ffcc80;
+    color: #e65100;
+}
+
+.commission-table .level-2 {
+    background-color: #ffab40;
+    color: #ef6c00;
+}
+
+.commission-table .level-3 {
+    background-color: #ffa000;
+    color: #ff9800;
+}
+
+.commission-table .level-4 {
+    background-color: #ff8f00;
+    color: #ff6f00;
+}
+
+/* Network visualization */
+.network-visualization {
+    min-height: 500px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    position: relative;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e67e22;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d35400;
+}

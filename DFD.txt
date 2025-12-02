@@ -1,0 +1,239 @@
+Data Flow Diagram (DFD) Sistem Sedekah - Matahari Unlimited Titik
+DFD Level 0 (Context Diagram)
+
++---------------------+       +----------------------------------+       +---------------------+
+|                     |       |                                  |       |                     |
+|   Member Eksisting  |------>|                                  |<------|       Admin         |
+| (Sponsor, Pembeli,  |       |                                  |       | (Pengelola Sistem,  |
+|  Pengguna Produk)   |       |         SISTEM SEDEKAH           |       |  Penerbit PIN)      |
++----------+----------+       |                                  |       +----------+----------+
+           |                  |                                  |                  |
+           | 1                |                                  |                  | 7
+           |                  |                                  |                  |
++----------+----------+       |                                  |       +----------+----------+
+|                     |       |                                  |       |                     |
+|  Calon Member (PIN  |------>|                                  |<------|  Calon Member (PIN  |
+|      Normal)        |       |                                  |       |     Marketing)      |
+|                     |       +----------------------------------+       |                     |
++---------------------+                                                  +---------------------+
+
+Penjelasan DFD Level 0:
+Entitas Eksternal:
+	Member Eksisting: 
+	Bertindak sebagai sponsor (hanya untuk PIN Normal), membeli PIN Normal, mentransfer PIN Normal antar member, menerima bonus dari level 1-4, mengakses produk digital, mengelola web replika, mengajukan permintaan penarikan bonus.
+	
+	Calon Member (PIN Normal): 
+	Individu yang ingin bergabung dengan membeli PIN Normal dari Member Eksisting, didaftarkan oleh Member Eksisting (sponsor).
+	
+	Calon Member (PIN Marketing): 
+	Individu yang ingin bergabung dengan mendapat PIN Marketing dari Admin, didaftarkan oleh Admin atau Member Eksisting (sponsor).
+	
+	Admin: 
+	Mengelola sistem, menerima pembayaran PIN Normal, mengelola PIN Marketing, menerima pembelian PIN Normal dari Member Eksisting, menangani pembayaran bonus, dan mengelola produk digital.
+
+Aliran Data:
+	1. Membeli PIN Normal: Aliran pembelian PIN Normal dari Member Eksisting ke Admin
+	2. Mendaftarkan Calon Member - PIN Normal: Aliran pendaftaran member baru menggunakan PIN Normal
+	3. Konfirmasi Pendaftaran, Member Baru Bergabung, Akses Produk Digital, Pemicu Bonus: Aliran konfirmasi pendaftaran dan pemicu bonus
+	4. Menjual/Mentransfer PIN Normal: Aliran transfer PIN Normal antar Member Eksisting
+	5. Membeli PIN Normal: Aliran pembelian PIN Normal dari Member Eksisting ke Admin
+	6. Bonus Harian: Aliran bonus harian dari sistem ke Member Eksisting
+	7. Pendapatan Admin: Aliran pendapatan dari sistem ke Admin
+	8. Akses Produk Digital: Aliran permintaan akses produk digital
+	9. Mengeluarkan/Memberikan PIN Marketing: Aliran pemberian PIN Marketing dari Admin
+	10. Mendapat PIN Marketing: Aliran PIN Marketing dari Admin ke sistem (implisit)
+	11. Mendaftarkan Calon Member - PIN Marketing: Aliran pendaftaran member baru menggunakan PIN Marketing
+	12. Konfirmasi Pendaftaran, Member Baru Bergabung, Akses Produk Digital (tanpa Bonus): Aliran konfirmasi pendaftaran tanpa pemicu bonus
+	13. Permintaan Withdraw Bonus: Aliran permintaan penarikan bonus
+	14. Konfirmasi Withdraw: Aliran konfirmasi penarikan dari Admin
+	15. Perintah Transfer Manual/API: Aliran perintah transfer manual dari Admin
+	16. Upload/Edit/Hapus Produk Digital: Aliran manajemen produk digital dari Admin
+
+DFD Level 1
+
++---------------------+       +---------------------+       +---------------------+
+|                     |       |                     |       |                     |
+|   Member Eksisting  |       |  Calon Member (PIN  |       |  Calon Member (PIN  |
+|                     |       |      Normal)        |       |     Marketing)      |
++----------+----------+       +----------+----------+       +----------+----------+
+           |                             |                             |
+           | 1.1 (PIN Normal)            | 2.1 (PIN Normal)            | 2.2 (PIN Marketing)
+           |                             |                             |
+           v                             v                             v
++----------+-----------------------------------------------------------+----------+
+|                                                                                 |
+|                            SISTEM SEDEKAH                                       |
+|                                                                                 |
+|  +----------------+  +----------------+  +----------------+  +----------------+ |
+|  | 1. Manajemen   |  | 2. Manajemen   |  | 3. Perhitungan |  | 4. Manajemen   | |
+|  | PIN Normal &   |  | PIN Marketing  |  | Bonus          |  | Withdrawal &   | |
+|  | Pendaftaran    |  | & Pendaftaran  |  |                |  | Transfer Bonus | |
+|  | Member Baru    |  | Member Baru    |  |                |  |                | |
+|  | (Normal)       |  | (Marketing)    |  |                |  |                | |
+|  +-------+--------+  +-------+--------+  +-------+--------+  +-------+--------+ |
+|          |                   |                    |                  |          |
+|          | 1.2               | 2.3                | 3.1              | 4.1      |
+|          | (Data Member)     | (Data Member)      | (Detail Bonus)   | (Status  |
+|          v                   v                    v                  | Withdraw)|
+|  +----------------+   +----------------+    +----------------+       v          |
+|  | 5. Manajemen   |   | 6. Akses       |    | Data Store      |   +-----------+ |
+|  | Produk Digital |<->| Produk Digital |    |                 |   |           | |
+|  | (Admin)        |   | (Member)       |    | - Daftar Member |   |           | |
+|  +----------------+   +-------+--------+    | - Saldo PIN     |   |           | |
+|                               |             | - Histori Bonus |   |           | |
+|                               | 5.1         | - File Produk   |   |           | |
+|                               | (Metadata)  | - Metadata      |   |           | |
+|                               v             | - Withdraw      |   |           | |
+|                       +-------+--------+    | - Pembayaran    |   |           | |
+|                       |                |    | - Marketing Pins|   |           | |
+|                       | Data Store     |    +-----------------+   |           | |
+|                       |                |                          |           | |
+|                       +----------------+                          +-----------+ |
+|                                                                                 |
++---------------------------------------------------------------------------------+
+           ^                             ^                             ^
+           | 1.3 (Saldo PIN)             | 2.4 (Saldo PIN)             | 4.2 (Pembayaran)
+           |                             |                             |
++----------+----------+       +----------+----------+       +----------+----------+
+|                     |       |                     |       |                     |
+|       Admin         |       |                     |       |      Sistem         |
+|                     |       |                     |       |    Pembayaran       |
++---------------------+       +---------------------+       +---------------------+
+
+Penjelasan DFD Level 1:
+1. Proses Utama
+	1. Manajemen PIN Normal & Pendaftaran Member Baru (Normal)
+		Input: 
+			Pembelian PIN Normal dari Member Eksisting (1.1), Transfer PIN Normal antar Member Eksisting, Permintaan pendaftaran member baru dengan PIN Normal
+		Proses:
+			Validasi PIN Normal yang valid
+			Mengelola saldo PIN Normal Member Eksisting dan Admin
+			Mencatat member baru ke dalam sistem
+			Menentukan dan mencatat sponsor (member yang mendaftarkan)
+			Menentukan dan mencatat upline berdasarkan struktur "sistem matahari"
+			Memberikan akses ke produk digital pribadi member
+			Output: Data member baru ke Data Store (1.2), Permintaan perhitungan bonus ke Proses 3, Permintaan akses produk ke Proses 6
+	
+	2. Manajemen PIN Marketing & Pendaftaran Member Baru (Marketing)
+		Input: 
+			Permintaan pendaftaran member baru dengan PIN Marketing, Perintah dari Admin untuk mengeluarkan PIN Marketing
+		Proses:
+			Validasi PIN Marketing yang valid dan masih aktif
+			Mencatat penerbitan PIN Marketing
+			Mencatat member baru ke dalam sistem tanpa memberikan bonus ke sponsor/upline
+			Memberikan akses ke produk digital pribadi member
+			Output: Data member baru ke Data Store (2.3), Permintaan akses produk ke Proses 6
+	
+	3. Perhitungan Bonus (dari PIN Normal)
+		Input: 
+			Data pendaftaran baru (hanya yang menggunakan PIN Normal), Permintaan perhitungan harian, Struktur jaringan
+		Proses:
+			Menganalisis struktur jaringan "sistem matahari"
+			Menentukan sponsor langsung (Level 1) dan upline di Level 2, 3, dan 4
+			Menghitung bonus sesuai level (Level 1-3: Rp 25.000, Level 4: Rp 10.000)
+			Memperbarui total bonus yang belum ditarik di database
+			Output: Detail bonus ke Data Store (3.1)
+	
+	4. Manajemen Withdrawal & Transfer Bonus
+		Input: 
+			Permintaan withdraw dari Member Eksisting, konfirmasi withdraw dari Admin, perintah transfer dari Admin
+		Proses:
+			Mencatat permintaan withdraw member
+			Memvalidasi jumlah penarikan (minimal Rp 50.000)
+			Memperbarui status withdraw
+			Mencatat transfer bonus yang dilakukan
+			Output: Status withdraw ke Data Store (4.1), Instruksi transfer ke Sistem Pembayaran (4.2)
+	
+	5. Manajemen Produk Digital (oleh Admin)
+		Input: 
+			Perintah upload/edit/hapus produk digital dari Admin
+		Proses:
+			Menyimpan/memperbarui/menghapus file produk digital di server
+			Mencatat metadata produk di database
+			Output: File produk dan metadata ke Data Store (5.1)
+	
+	6. Akses Produk Digital (oleh Member)
+		Input: 
+			Permintaan akses produk dari Member Eksisting, Permintaan akses dari Proses 1/2
+		Proses:
+			Memvalidasi akses member ke produk digital
+			Mengambil informasi produk dari database
+			Mengizinkan pengambilan file dari server
+			Output: File produk ke Member Eksisting
+2. Data Store
+	1. Daftar Member & Struktur Jaringan
+		Menyimpan informasi profil member (ID, username/web replika, akun Dana, status)
+		Jenis PIN yang digunakan untuk pendaftaran (normal/marketing)
+		ID/Sponsor Username
+		ID/Upline Username (untuk PIN Normal)
+		Hubungan sponsor-downline (hanya untuk member yang daftar dengan PIN Normal)
+		Mampu merepresentasikan struktur "sistem matahari" untuk menentukan upline di level 1-4
+	
+	2. Saldo PIN Normal Member
+		Menyimpan jumlah PIN Normal yang dimiliki oleh setiap Member Eksisting
+		Mencatat transaksi pembelian dan transfer PIN Normal
+	
+	3. Histori Bonus & Saldo Tersedia Member
+		Menyimpan riwayat bonus yang dihasilkan oleh seorang member
+		Jumlah bonus yang saat ini tersedia untuk ditarik (melebihi Rp 50.000)
+		Bonus hanya dihitung dari pendaftaran member dengan PIN Normal
+	
+	4. File Produk Digital
+		Tempat penyimpanan fisik file-file produk digital (video, PDF)
+	
+	5. Metadata Produk Digital
+		Informasi tentang file produk (nama file, path, deskripsi, ID)
+		ID member yang berhak mengakses (jika bersifat pribadi)
+		Flag publik (jika untuk semua member)
+	
+	6. Permintaan Withdraw
+		Detail permintaan withdraw member (ID member, jumlah, tanggal pengajuan, status)
+	
+	7. Histori Pembayaran
+		Catatan pembayaran bonus yang telah dilakukan (ID member, jumlah, tanggal transfer, metode, status)
+	
+	8. Marketing Pins (Opsional)
+		Informasi PIN Marketing yang dikeluarkan (Kode PIN, ID Admin Penerbit, ID Member Penerima, Tanggal Kadaluarsa, Status)
+
+3. Deskripsi Aliran Data
+	Aliran Data Penting dalam Sistem:
+
+	Pendaftaran dengan PIN Normal:
+		Member Eksisting membeli PIN Normal dari Admin
+		Member Eksisting mentransfer PIN Normal ke Calon Member
+		Calon Member menggunakan PIN Normal untuk mendaftar
+		Sistem mencatat member baru dengan status PIN Normal
+		Sistem memicu perhitungan bonus untuk sponsor (Level 1) dan upline (Level 2-4)
+		Member baru mendapatkan akses ke produk digital
+	
+	Pendaftaran dengan PIN Marketing:
+		Admin mengeluarkan PIN Marketing ke Member Eksisting
+		Member Eksisting menggunakan PIN Marketing untuk mendaftarkan Calon Member
+		Sistem mencatat member baru dengan status PIN Marketing
+		Sistem tidak memicu perhitungan bonus (hanya mencatat sponsor, tanpa upline)
+		Member baru mendapatkan akses ke produk digital
+	
+	Perhitungan Bonus:
+		Ketika member baru mendaftar dengan PIN Normal:
+		Level 1 (Sponsor langsung): Rp 25.000
+		Level 2 (Sponsor dari sponsor): Rp 25.000
+		Level 3 (Sponsor dari sponsor sponsor): Rp 15.000
+		Level 4 (Sponsor dari sponsor sponsor sponsor): Rp 10.000
+		Bonus hanya dihitung untuk pendaftaran dengan PIN Normal
+		Bonus diakumulasi hingga mencapai minimal Rp 50.000 untuk penarikan
+	
+	Penarikan Bonus:
+		Member mengajukan permintaan penarikan melalui sistem
+		Admin mengkonfirmasi penarikan
+		Sistem memproses penarikan ke akun Dana member
+		Sistem mencatat histori pembayaran
+	
+	Struktur Jaringan "Sistem Matahari":
+		Level 1: 6 anggota × Rp 25.000 = Rp 150.000
+		Level 2: 6 anggota × Rp 25.000 = Rp 150.000
+		Level 3: 5 anggota × Rp 15.000 = Rp 125.000
+		Level 4: 3 anggota × Rp 10.000 = Rp 30.000
+        -------------------------------------------
+
+	Total Komisi: Rp 455.000 per hari (hanya dari PIN Normal)
+Sistem ini dirancang untuk memberikan penghasilan harian kepada anggota melalui struktur jaringan matahari unlimited titik dengan pembayaran komisi otomatis melalui akun Dana setiap hari ketika saldo mencapai minimal Rp 50.000. Perbedaan utama antara PIN Normal dan PIN Marketing adalah PIN Normal menghasilkan komisi untuk sponsor dan upline (Level 1-4), sedangkan PIN Marketing tidak menghasilkan komisi.
